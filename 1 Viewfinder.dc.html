@@ -445,6 +445,8 @@
         </p>
         <div
           style="display:flex;flex-direction:column;gap:4px;align-self:flex-start;opacity:{{ rvSign }};transform:{{ rvSignT }};transition:opacity 0.9s, transform 0.9s">
+          <p style="margin:0 0 8px;font-family:'DM Serif Display',serif;font-size:20px;line-height:1.4;color:#f3eee6;text-wrap:pretty">
+            Not everyone gets a brother like you. I'm grateful every day that I did.</p>
           <p style="margin:0;font-family:'DM Serif Display',serif;font-style:italic;font-size:28px;color:#f0b35a">Love
             you, Dada.</p>
           <div
@@ -465,7 +467,7 @@
 class Component extends DCLogic {
   state = { shot: !!this.props.startFocused, flash: 0, blade: 0, flipped: {}, seen: {}, burst: 0, music: false, out: {}, typedN: 0 };
   fwRef = React.createRef();
-  msg = "Thanks for every trip you planned, every shot you took of us, and every time you had my back. Happy 28th. Here's to another year of good light, long drives and new places.";
+  msg = "For every trip you planned, every photo you took of us, and every time you quietly had my back: thank you, Dada. Happy 28th! May this year bring you golden light, open roads and new places to explore.";
   candleColors = ['#e05a47', '#7fb8d4', '#f0b35a', '#7fd48a', '#c9a0e8'];
   fireworks(n = 6) {
     const cv = this.fwRef.current; if (!cv) return;
