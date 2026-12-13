@@ -141,6 +141,27 @@
             transform: translateY(-6px)
           }
         }
+
+        /* uses `translate`, not `transform`, so it stacks on the card's drop-in tilt */
+        @keyframes vfBob {
+
+          0%,
+          100% {
+            translate: 0 0
+          }
+
+          50% {
+            translate: 0 -8px
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          * {
+            animation: none !important;
+            transition-duration: 0.01ms !important;
+            transition-delay: 0s !important
+          }
+        }
       </style>
       <script src="music.js"></script>
     </helmet>
@@ -359,7 +380,7 @@
       <section data-rv="cards"
         style="width:100%;max-width:960px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px">
         <div
-          style="opacity:{{ f0.op }};transform:{{ f0.enter }};transition:opacity 0.7s {{ f0.delay }}, transform 0.9s cubic-bezier(.3,1.3,.5,1) {{ f0.delay }}">
+          style="opacity:{{ f0.op }};transform:{{ f0.enter }};transition:opacity 0.7s {{ f0.delay }}, transform 0.9s cubic-bezier(.3,1.3,.5,1) {{ f0.delay }};animation:{{ f0.bob }}">
           <div onClick="{{ f0.toggle }}" style="cursor:pointer;perspective:1200px;transition:transform 0.3s"
             style-hover="transform:translateY(-8px) scale(1.02)">
             <div
@@ -367,7 +388,7 @@
               <div
                 style="background:#f3eee6;padding:12px 12px 0;border-radius:3px;box-shadow:0 20px 40px rgba(0,0,0,0.45);backface-visibility:hidden">
                 <img src="photos/beach.jpeg" alt="{{ f0.label }}"
-                  style="display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:{{ f0.pos }}"></img>
+                  style="display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:{{ f0.pos }};filter:{{ f0.dev }};transition:filter 2.4s ease-out {{ f0.devDelay }}"></img>
                 <div
                   style="display:flex;justify-content:space-between;padding:14px 2px 16px;color:#2a2622;font-size:12px;letter-spacing:0.08em;text-transform:uppercase">
                   <span>{{ f0.label }}</span><span>{{ f0.num }}</span></div>
@@ -385,7 +406,7 @@
         </div>
 
         <div
-          style="opacity:{{ f1.op }};transform:{{ f1.enter }};transition:opacity 0.7s {{ f1.delay }}, transform 0.9s cubic-bezier(.3,1.3,.5,1) {{ f1.delay }}">
+          style="opacity:{{ f1.op }};transform:{{ f1.enter }};transition:opacity 0.7s {{ f1.delay }}, transform 0.9s cubic-bezier(.3,1.3,.5,1) {{ f1.delay }};animation:{{ f1.bob }}">
           <div onClick="{{ f1.toggle }}" style="cursor:pointer;perspective:1200px;transition:transform 0.3s"
             style-hover="transform:translateY(-8px) scale(1.02)">
             <div
@@ -393,7 +414,7 @@
               <div
                 style="background:#f3eee6;padding:12px 12px 0;border-radius:3px;box-shadow:0 20px 40px rgba(0,0,0,0.45);backface-visibility:hidden">
                 <img src="photos/car.jpeg" alt="{{ f1.label }}"
-                  style="display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:{{ f1.pos }}"></img>
+                  style="display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:{{ f1.pos }};filter:{{ f1.dev }};transition:filter 2.4s ease-out {{ f1.devDelay }}"></img>
                 <div
                   style="display:flex;justify-content:space-between;padding:14px 2px 16px;color:#2a2622;font-size:12px;letter-spacing:0.08em;text-transform:uppercase">
                   <span>{{ f1.label }}</span><span>{{ f1.num }}</span></div>
@@ -411,7 +432,7 @@
         </div>
 
         <div
-          style="opacity:{{ f2.op }};transform:{{ f2.enter }};transition:opacity 0.7s {{ f2.delay }}, transform 0.9s cubic-bezier(.3,1.3,.5,1) {{ f2.delay }}">
+          style="opacity:{{ f2.op }};transform:{{ f2.enter }};transition:opacity 0.7s {{ f2.delay }}, transform 0.9s cubic-bezier(.3,1.3,.5,1) {{ f2.delay }};animation:{{ f2.bob }}">
           <div onClick="{{ f2.toggle }}" style="cursor:pointer;perspective:1200px;transition:transform 0.3s"
             style-hover="transform:translateY(-8px) scale(1.02)">
             <div
@@ -419,7 +440,7 @@
               <div
                 style="background:#f3eee6;padding:12px 12px 0;border-radius:3px;box-shadow:0 20px 40px rgba(0,0,0,0.45);backface-visibility:hidden">
                 <img src="photos/hill.jpeg" alt="{{ f2.label }}"
-                  style="display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:{{ f2.pos }}"></img>
+                  style="display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:{{ f2.pos }};filter:{{ f2.dev }};transition:filter 2.4s ease-out {{ f2.devDelay }}"></img>
                 <div
                   style="display:flex;justify-content:space-between;padding:14px 2px 16px;color:#2a2622;font-size:12px;letter-spacing:0.08em;text-transform:uppercase">
                   <span>{{ f2.label }}</span><span>{{ f2.num }}</span></div>
@@ -675,7 +696,11 @@ class Component extends DCLogic {
         num: String(i + 2).padStart(2, '0') + ' / 04',
         op: seen.cards ? 1 : 0,
         delay: (i * 0.18) + 's',
-        enter: seen.cards ? 'translateY(0) rotate(' + d.tilt + 'deg)' : 'translateY(60px) rotate(' + (d.tilt * 6) + 'deg)',
+        // tossed onto the table from above, then the print develops like a Polaroid and keeps a slow bob
+        enter: seen.cards ? 'translateY(0) rotate(' + d.tilt + 'deg) scale(1)' : 'translateY(-120px) rotate(' + (d.tilt * 8) + 'deg) scale(1.15)',
+        dev: seen.cards ? 'none' : 'sepia(1) brightness(1.9) contrast(0.5) blur(6px)',
+        devDelay: (0.6 + i * 0.18) + 's',
+        bob: seen.cards ? 'vfBob ' + (4 + i * 0.7) + 's ease-in-out ' + (1.2 + i * 0.4) + 's infinite' : 'none',
         flip: flipped[i] ? 'rotateY(180deg)' : 'rotateY(0deg)',
         toggle: () => this.setState(s => ({ flipped: { ...s.flipped, [i]: !s.flipped[i] } }))
       }]))
