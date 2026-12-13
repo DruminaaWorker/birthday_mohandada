@@ -166,7 +166,7 @@
       <script src="music.js"></script>
     </helmet>
     <main
-      style="position:relative;isolation:isolate;min-height:100vh;background:#141210;font-family:'IBM Plex Mono',monospace;display:flex;flex-direction:column;align-items:center;padding:32px 20px 80px;gap:72px;box-sizing:border-box">
+      style="position:relative;isolation:isolate;min-height:100vh;background:#141210;font-family:'IBM Plex Mono',monospace;display:flex;flex-direction:column;align-items:center;padding:clamp(20px,5vw,32px) clamp(14px,4vw,20px) 80px;gap:clamp(48px,10vw,72px);box-sizing:border-box;overflow-x:hidden">
       <div
         style="position:fixed;inset:0;z-index:50;background:#cfc8bb;display:flex;align-items:center;justify-content:center;overflow:hidden;opacity:{{ cdOp }};pointer-events:{{ cdPE }};transition:opacity 0.6s ease">
         <div style="position:absolute;inset:0;background:{{ cdSweep }};filter:{{ cdFlicker }}"></div>
@@ -302,14 +302,14 @@
 
       <section style="width:100%;max-width:520px;display:flex;flex-direction:column;gap:20px;align-items:center">
         <div
-          style="width:100%;display:flex;justify-content:space-between;font-size:12px;letter-spacing:0.12em;color:#a59c8f;text-transform:uppercase">
+          style="width:100%;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;font-size:12px;letter-spacing:0.12em;color:#a59c8f;text-transform:uppercase">
           <span style="display:flex;align-items:center;gap:6px">REC {{ recDot }} 13.12.2026</span>
           <button onClick="{{ toggleMusic }}"
             style="background:none;border:1px solid #4a443c;color:#f3eee6;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.12em;padding:6px 12px;border-radius:999px;cursor:pointer;text-transform:uppercase">{{
             musicLabel }}</button>
         </div>
         <div onClick="{{ shoot }}"
-          style="position:relative;width:100%;aspect-ratio:3/4;overflow:hidden;border-radius:6px;cursor:pointer;background:#000">
+          style="position:relative;width:min(100%,62vh);aspect-ratio:3/4;overflow:hidden;border-radius:6px;cursor:pointer;background:#000">
           <div style="width:100%;height:100%;transform:{{ ken }};transition:transform 16s cubic-bezier(.2,.6,.3,1) 1s">
             <img src="photos/hill.jpeg" alt="Mohan with his camera"
               style="width:100%;height:100%;object-fit:cover;object-position:50% 40%;filter:{{ blur }};transform:{{ scale }};transition:filter 0.9s ease, transform 1.2s ease"></img>
@@ -341,11 +341,11 @@
           </div>
           {{ confetti }}
           <div
-            style="position:absolute;top:28px;right:28px;width:76px;height:76px;border-radius:50%;background:#f0b35a;color:#141210;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'DM Serif Display',serif;line-height:0.9;box-shadow:0 8px 20px rgba(0,0,0,0.4);transform:{{ badgeT }};opacity:{{ titleOpacity }};transition:transform 0.7s cubic-bezier(.3,1.6,.5,1) 1.1s, opacity 0.3s 1.1s;pointer-events:none">
-            <span style="font-size:34px">28</span><span
+            style="position:absolute;top:clamp(16px,4vw,28px);right:clamp(16px,4vw,28px);width:clamp(60px,16vw,76px);height:clamp(60px,16vw,76px);border-radius:50%;background:#f0b35a;color:#141210;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'DM Serif Display',serif;line-height:0.9;box-shadow:0 8px 20px rgba(0,0,0,0.4);transform:{{ badgeT }};opacity:{{ titleOpacity }};transition:transform 0.7s cubic-bezier(.3,1.6,.5,1) 1.1s, opacity 0.3s 1.1s;pointer-events:none">
+            <span style="font-size:clamp(26px,7vw,34px)">28</span><span
               style="font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:0.12em">TODAY</span></div>
           <div
-            style="position:absolute;left:0;right:0;bottom:0;padding:80px 24px 28px;background:linear-gradient(transparent, rgba(10,9,8,0.85));display:flex;flex-direction:column;gap:6px;opacity:{{ titleOpacity }};transition:opacity 0.6s ease 0.3s;pointer-events:none">
+            style="position:absolute;left:0;right:0;bottom:0;padding:80px clamp(16px,5vw,24px) clamp(18px,5vw,28px);background:linear-gradient(transparent, rgba(10,9,8,0.85));display:flex;flex-direction:column;gap:6px;opacity:{{ titleOpacity }};transition:opacity 0.6s ease 0.3s;pointer-events:none">
             <span style="font-size:12px;letter-spacing:0.16em;color:#f0b35a;text-transform:uppercase">Frame 28 · Since
               13.12.1998</span>
             <h1
@@ -378,10 +378,10 @@
       </section>
 
       <section data-rv="cards"
-        style="width:100%;max-width:960px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px">
+        style="width:100%;max-width:960px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:clamp(20px,4vw,28px)">
         <div
           style="opacity:{{ f0.op }};transform:{{ f0.enter }};transition:opacity 0.7s {{ f0.delay }}, transform 0.9s cubic-bezier(.3,1.3,.5,1) {{ f0.delay }};animation:{{ f0.bob }}">
-          <div onClick="{{ f0.toggle }}" style="cursor:pointer;perspective:1200px;transition:transform 0.3s"
+          <div onClick="{{ f0.toggle }}" style="cursor:pointer;perspective:1200px;transition:transform 0.3s;container-type:inline-size"
             style-hover="transform:translateY(-8px) scale(1.02)">
             <div
               style="position:relative;transform-style:preserve-3d;transition:transform 0.7s cubic-bezier(.2,.7,.2,1);transform:{{ f0.flip }}">
@@ -394,11 +394,11 @@
                   <span>{{ f0.label }}</span><span>{{ f0.num }}</span></div>
               </div>
               <div
-                style="position:absolute;inset:0;background:#f3eee6;color:#2a2622;border-radius:3px;padding:28px 24px;display:flex;flex-direction:column;justify-content:center;gap:14px;backface-visibility:hidden;transform:rotateY(180deg);box-sizing:border-box">
+                style="position:absolute;inset:0;background:#f3eee6;color:#2a2622;border-radius:3px;padding:clamp(18px,10cqi,28px) clamp(16px,9cqi,24px);display:flex;flex-direction:column;justify-content:center;gap:14px;overflow:hidden;backface-visibility:hidden;transform:rotateY(180deg);box-sizing:border-box">
                 <span style="font-size:12px;letter-spacing:0.12em;color:#9a6a2a;text-transform:uppercase">{{ f0.num
                   }}</span>
                 <p
-                  style="margin:0;font-family:'DM Serif Display',serif;font-size:24px;line-height:1.3;text-wrap:pretty">
+                  style="margin:0;font-family:'DM Serif Display',serif;font-size:19px;font-size:clamp(16px,8.5cqi,24px);line-height:1.3;text-wrap:pretty">
                   {{ f0.note }}</p>
               </div>
             </div>
@@ -407,7 +407,7 @@
 
         <div
           style="opacity:{{ f1.op }};transform:{{ f1.enter }};transition:opacity 0.7s {{ f1.delay }}, transform 0.9s cubic-bezier(.3,1.3,.5,1) {{ f1.delay }};animation:{{ f1.bob }}">
-          <div onClick="{{ f1.toggle }}" style="cursor:pointer;perspective:1200px;transition:transform 0.3s"
+          <div onClick="{{ f1.toggle }}" style="cursor:pointer;perspective:1200px;transition:transform 0.3s;container-type:inline-size"
             style-hover="transform:translateY(-8px) scale(1.02)">
             <div
               style="position:relative;transform-style:preserve-3d;transition:transform 0.7s cubic-bezier(.2,.7,.2,1);transform:{{ f1.flip }}">
@@ -420,11 +420,11 @@
                   <span>{{ f1.label }}</span><span>{{ f1.num }}</span></div>
               </div>
               <div
-                style="position:absolute;inset:0;background:#f3eee6;color:#2a2622;border-radius:3px;padding:28px 24px;display:flex;flex-direction:column;justify-content:center;gap:14px;backface-visibility:hidden;transform:rotateY(180deg);box-sizing:border-box">
+                style="position:absolute;inset:0;background:#f3eee6;color:#2a2622;border-radius:3px;padding:clamp(18px,10cqi,28px) clamp(16px,9cqi,24px);display:flex;flex-direction:column;justify-content:center;gap:14px;overflow:hidden;backface-visibility:hidden;transform:rotateY(180deg);box-sizing:border-box">
                 <span style="font-size:12px;letter-spacing:0.12em;color:#9a6a2a;text-transform:uppercase">{{ f1.num
                   }}</span>
                 <p
-                  style="margin:0;font-family:'DM Serif Display',serif;font-size:24px;line-height:1.3;text-wrap:pretty">
+                  style="margin:0;font-family:'DM Serif Display',serif;font-size:19px;font-size:clamp(16px,8.5cqi,24px);line-height:1.3;text-wrap:pretty">
                   {{ f1.note }}</p>
               </div>
             </div>
@@ -433,7 +433,7 @@
 
         <div
           style="opacity:{{ f2.op }};transform:{{ f2.enter }};transition:opacity 0.7s {{ f2.delay }}, transform 0.9s cubic-bezier(.3,1.3,.5,1) {{ f2.delay }};animation:{{ f2.bob }}">
-          <div onClick="{{ f2.toggle }}" style="cursor:pointer;perspective:1200px;transition:transform 0.3s"
+          <div onClick="{{ f2.toggle }}" style="cursor:pointer;perspective:1200px;transition:transform 0.3s;container-type:inline-size"
             style-hover="transform:translateY(-8px) scale(1.02)">
             <div
               style="position:relative;transform-style:preserve-3d;transition:transform 0.7s cubic-bezier(.2,.7,.2,1);transform:{{ f2.flip }}">
@@ -446,11 +446,11 @@
                   <span>{{ f2.label }}</span><span>{{ f2.num }}</span></div>
               </div>
               <div
-                style="position:absolute;inset:0;background:#f3eee6;color:#2a2622;border-radius:3px;padding:28px 24px;display:flex;flex-direction:column;justify-content:center;gap:14px;backface-visibility:hidden;transform:rotateY(180deg);box-sizing:border-box">
+                style="position:absolute;inset:0;background:#f3eee6;color:#2a2622;border-radius:3px;padding:clamp(18px,10cqi,28px) clamp(16px,9cqi,24px);display:flex;flex-direction:column;justify-content:center;gap:14px;overflow:hidden;backface-visibility:hidden;transform:rotateY(180deg);box-sizing:border-box">
                 <span style="font-size:12px;letter-spacing:0.12em;color:#9a6a2a;text-transform:uppercase">{{ f2.num
                   }}</span>
                 <p
-                  style="margin:0;font-family:'DM Serif Display',serif;font-size:24px;line-height:1.3;text-wrap:pretty">
+                  style="margin:0;font-family:'DM Serif Display',serif;font-size:19px;font-size:clamp(16px,8.5cqi,24px);line-height:1.3;text-wrap:pretty">
                   {{ f2.note }}</p>
               </div>
             </div>
@@ -534,6 +534,8 @@ class Component extends DCLogic {
   startCountdown = () => {
     if (this.state.cdStarted) return;
     this.setState({ cdStarted: true });
+    // must run synchronously in the tap, or mobile browsers block the song
+    if (window.BdayMusic) this.setState({ music: window.BdayMusic.startAfter(3900) });
     let ac = null;
     try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {}
     if (ac) {
@@ -586,7 +588,6 @@ class Component extends DCLogic {
       const shG = ac.createGain(); shG.gain.value = 0.6; sh.connect(shHp).connect(shG).connect(master); sh.start(END);
       [1046.5, 1318.5, 1568].forEach((f, i) => beep(END + 0.08 + i * 0.07, f, 0.6, 0.12));
       setTimeout(() => ac.close && ac.close(), 5000);
-      setTimeout(() => { if (window.BdayMusic && !window.BdayMusic.playing) this.setState({ music: window.BdayMusic.toggle() }); }, 3900);
     }
     const t0 = performance.now();
     const tick = (now) => {
@@ -599,6 +600,7 @@ class Component extends DCLogic {
   };
   componentDidMount() {
     if (this.state.shot) this.setState({ burst: 1 });
+    if (window.BdayMusic) window.BdayMusic.onchange = music => this.setState({ music });
     if (!window.IntersectionObserver) return this.setState({ seen: { intro: 1, cards: 1, cake: 1, end: 1 } });
     this.io = new IntersectionObserver(es => es.forEach(e => {
       if (e.isIntersecting) { const k = e.target.dataset.rv; this.setState(s => ({ seen: { ...s.seen, [k]: 1 } })); this.io.unobserve(e.target); }
@@ -606,7 +608,7 @@ class Component extends DCLogic {
     setTimeout(() => document.querySelectorAll('[data-rv]').forEach(el => this.io.observe(el)), 50);
   }
   componentDidUpdate() { if (this.state.seen.end && !this.typeIv) setTimeout(() => this.startTyping(), 400); }
-  componentWillUnmount() { cancelAnimationFrame(this.cdRaf); cancelAnimationFrame(this.fwRaf); clearInterval(this.typeIv); this.io && this.io.disconnect(); }
+  componentWillUnmount() { if (window.BdayMusic) window.BdayMusic.onchange = null; cancelAnimationFrame(this.cdRaf); cancelAnimationFrame(this.fwRaf); clearInterval(this.typeIv); this.io && this.io.disconnect(); }
   shoot = () => {
     if (this.state.shot) { this.setState(s => ({ burst: s.burst + 1 })); return; }
     this.setState({ blade: 1 });
